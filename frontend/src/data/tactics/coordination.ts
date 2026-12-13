@@ -2,6 +2,10 @@ import { defineLesson, fenAfter, step } from "../../lib/builder";
 import type { PlaybookLesson } from "../../types";
 
 const GREEK_GIFT_START = fenAfter("e4 e6 d4 d5 Nc3 Nf6 e5 Nfd7 Nf3 Be7 Bd3 O-O h4 c5");
+const LASKER_THOMAS = "d4 e6 Nf3 f5 Nc3 Nf6 Bg5 Be7 Bxf6 Bxf6 e4 fxe4 Nxe4 b6 Ne5 O-O Bd3 Bb7 Qh5 Qe7";
+const LASKER_BAUER =
+  "f4 d5 e3 Nf6 b3 e6 Bb2 Be7 Bd3 b6 Nc3 Bb7 Nf3 Nbd7 O-O O-O Ne2 c5 Ng3 Qc7 Ne5 Nxe5 Bxe5 Qc6 Qe2 a6 Nh5 Nxh5";
+const QUIET_START = "1nr3k1/ppp2p1p/6pB/8/5Q2/8/PP3PPP/6K1 w - - 0 1";
 
 export const coordinationTactics: PlaybookLesson[] = [
   defineLesson({
@@ -344,5 +348,317 @@ export const coordinationTactics: PlaybookLesson[] = [
     ],
     relatedIds: ["noahs-ark-trap"],
     tags: ["trapping", "trapped-piece"],
+  }),
+  defineLesson({
+    id: "quiet-move",
+    category: "tactics",
+    subCategory: "coordination",
+    title: "Quiet Move",
+    difficulty: "advanced",
+    perspective: "w",
+    summary:
+      "Not every winning move is a check or a capture. A quiet move improves a piece and creates a threat the opponent cannot parry — often the hardest move to see.",
+    initialFen: QUIET_START,
+    initialComment:
+      "The h6-bishop already guards g7 and f8. The queen only needs to reach g7 — but from where can Black not stop it?",
+    a: "Yh6g7 Yh6f8",
+    h: "Rg7",
+    keyIdeas: [
+      "After checks and captures, look for quiet moves that create an unstoppable threat.",
+      "A good quiet move takes away the opponent's defensive resources (here ...f6) at the same time as it threatens.",
+      "Quiet moves often exploit zugzwang-like situations: every reply leaves the threat on.",
+      "In endgames, a quiet king move can achieve two goals at once (Réti's study).",
+    ],
+    commonMistakes: [
+      "Only looking at forcing moves and missing the calm winning idea.",
+      "Making a threat the opponent can block — compare Qe5? or Qd4? (met by ...f6) with Qf6!.",
+    ],
+    line: [
+      [
+        "Qf6!!",
+        "No check, no capture — but Qg7# cannot be stopped. The queen also occupies f6, so ...f6 is impossible.",
+        {
+          a: "Gf6g7 Yh6g7",
+          h: "Rg7 Rh8",
+          vars: [[["Qe5?", "Also threatens Qg7#…"], ["f6", "…but the f-pawn blocks the diagonal (and Qe8+ is met by ...Rxe8).", { h: "Gf6" }]]],
+        },
+      ],
+      ["Nd7", "Attacking the queen comes too late.", { a: "Rd7f6" }],
+      ["Qg7#", "The bishop supports the queen; f8 and h8 are covered.", { h: "Rg8 Rf8 Rh8" }],
+    ],
+    drills: [
+      {
+        title: "Find the quiet killer",
+        prompt: "White to move and mate in two. No checks!",
+        initialFen: QUIET_START,
+        hintArrows: "Gf4f6",
+        solutionLine: [
+          step("Qf6", "Nd7", "Which square takes away ...f6 and threatens g7?"),
+          step("Qg7#", undefined, "Execute the threat.", "Checkmate — the quiet move left Black helpless."),
+        ],
+      },
+      {
+        title: "Réti's quiet king",
+        prompt: "White to move and draw. The pawn on h5 looks unstoppable — but a quiet king walk does two jobs at once.",
+        initialFen: "7K/8/k1P5/7p/8/8/8/8 w - - 0 1",
+        hintArrows: "Gh8g7",
+        solutionLine: [
+          step("Kg7", "h4", "Move toward the pawn AND toward your own pawn."),
+          step("Kf6", "Kb6", "Keep both goals alive."),
+          step("Ke5", "Kxc6", "If Black takes c6, the king is back in the square of the h-pawn."),
+          step("Kf4", undefined, "Catch the pawn.", "Draw! The king's diagonal walk threatened to support c6–c7 and to catch the h-pawn at the same time."),
+        ],
+      },
+    ],
+    relatedIds: ["battery", "rule-of-the-square", "zugzwang-triangulation"],
+    tags: ["quiet-move", "calculation", "zugzwang", "reti-study"],
+  }),
+
+  defineLesson({
+    id: "king-hunt",
+    category: "tactics",
+    subCategory: "coordination",
+    title: "King Hunt",
+    difficulty: "advanced",
+    perspective: "w",
+    summary:
+      "Drag the enemy king out of its shelter with sacrifices and checks, then chase it across the board into a mating net. The model: Edward Lasker vs Thomas, London 1912.",
+    initialFen: fenAfter(LASKER_THOMAS),
+    initialComment:
+      "White's queen and d3-bishop both aim at h7, and the e4-knight can capture on f6 with double check. Black's only kingside minor piece is the f6-bishop.",
+    a: "Gh5h7 Gd3h7 Ge4f6",
+    h: "Rh7",
+    keyIdeas: [
+      "A queen sacrifice that drags the king out (Qxh7+) is justified only if every follow-up is forcing.",
+      "Double check (Nxf6+) is the strongest forcing move: the king must move.",
+      "Keep giving checks with gain of tempo — pawns (h4, g3) are excellent hunters because they cover squares behind the king.",
+      "The finish often uses the last undeveloped pieces — here even the king delivers mate (Kd2# or O-O-O#).",
+    ],
+    commonMistakes: [
+      "Running out of checks: if the king gets one free move, the attacker is usually just material down.",
+      "Pushing the king toward safety instead of toward your own pieces.",
+    ],
+    line: [
+      ["Qxh7+!!", "The queen sacrifice drags the king out.", { a: "Rh5h7" }],
+      ["Kxh7"],
+      [
+        "Nxf6+",
+        "Double check from the knight and the d3-bishop.",
+        { a: "Rf6h7 Rd3h7" },
+      ],
+      [
+        "Kh6",
+        { vars: [[["Kh8", "Back to the corner…"], ["Ng6#", "…is mate at once.", { a: "Rg6h8" }]]] },
+      ],
+      ["Neg4+", "The other knight joins with check.", { a: "Rg4h6" }],
+      ["Kg5"],
+      ["h4+", "The pawn drives the king further up the board.", { a: "Rh4g5" }],
+      ["Kf4"],
+      ["g3+", "Another pawn check.", { a: "Rg3f4" }],
+      ["Kf3"],
+      ["Be2+", { a: "Re2f3" }],
+      ["Kg2"],
+      ["Rh2+", "The rook drives the king to the back rank.", { a: "Rh2g2" }],
+      ["Kg1"],
+      [
+        "Kd2#",
+        "A king move delivers mate: the a1-rook is unmasked along the first rank. (O-O-O# also mates.)",
+        { a: "Ra1g1", h: "Rg1 Gf2 Gh1" },
+      ],
+    ],
+    drills: [
+      {
+        title: "The whole hunt",
+        prompt: "White to move. Replay Ed. Lasker's king hunt: sacrifice, then keep checking until mate.",
+        initialFen: fenAfter(LASKER_THOMAS),
+        hintArrows: "Gh5h7",
+        solutionLine: [
+          step("Qxh7+", "Kxh7", "Sacrifice the queen on h7."),
+          step("Nxf6+", "Kh6", "Double check."),
+          step("Neg4+", "Kg5", "Keep checking with the other knight."),
+          step("h4+", "Kf4", "Pawns are great hunters."),
+          step("g3+", "Kf3", "Another pawn check."),
+          step("Be2+", "Kg2", "Bring the bishop with check."),
+          step("Rh2+", "Kg1", "The rook drives the king home."),
+          step("Kd2#", undefined, "The quietest piece finishes.", "Checkmate on g1 — a 15-ply king hunt.", ["O-O-O#"]),
+        ],
+      },
+      {
+        title: "Finish the hunt",
+        prompt: "The black king has been dragged to f4. White to move: finish the hunt with Lasker's checks (mate in four).",
+        initialFen: fenAfter(`${LASKER_THOMAS} Qxh7+ Kxh7 Nxf6+ Kh6 Neg4+ Kg5 h4+ Kf4`),
+        hintArrows: "Gg2g3",
+        solutionLine: [
+          step("g3+", "Kf3", "A pawn check."),
+          step("Be2+", "Kg2", "Develop with check. (16.Kf1 or 16.O-O also mate in three, but follow the game.)"),
+          step("Rh2+", "Kg1", "The rook joins."),
+          step("Kd2#", undefined, "Unmask the a1-rook.", "Checkmate.", ["O-O-O#"]),
+        ],
+      },
+    ],
+    relatedIds: ["double-check", "greek-gift", "discovered-check"],
+    tags: ["king-hunt", "checkmate", "queen-sacrifice", "double-check", "classic-game"],
+  }),
+
+  defineLesson({
+    id: "double-bishop-sacrifice",
+    category: "tactics",
+    subCategory: "coordination",
+    title: "Double Bishop Sacrifice (Lasker)",
+    difficulty: "master",
+    perspective: "w",
+    summary:
+      "Bxh7+ and Bxg7: both bishops are given up to strip the king of its pawn cover, then queen and rook finish the job. First played by Emanuel Lasker against Bauer, Amsterdam 1889.",
+    initialFen: fenAfter(LASKER_BAUER),
+    initialComment:
+      "Both white bishops aim at Black's king (e5→g7, d3→h7). Black's last move ...Nxh5 removed a knight but opened the queen's path to h5.",
+    a: "Gd3h7 Ge5g7 Ge2h5",
+    h: "Rh7 Rg7",
+    keyIdeas: [
+      "Preconditions: two bishops aimed at h7 and g7, a queen that can reach h5/g4, and a rook that can swing to the h-file (Rf3–h3).",
+      "Bxh7+ and Qxh5+ remove the h-pawn; Bxg7 removes the g-pawn — the king is left naked.",
+      "The quiet rook lift (Rf3!) threatens Rh3# and is the key follow-up.",
+      "The attack often ends by winning back more than the material invested (here Qd7 forks both bishops).",
+    ],
+    commonMistakes: [
+      "Sacrificing without a rook ready to join on the h-file.",
+      "Forgetting the final fork: the attack regains material rather than mating.",
+    ],
+    line: [
+      ["Bxh7+!", "First bishop sacrifice.", { a: "Rd3h7" }],
+      ["Kxh7"],
+      ["Qxh5+", "Regaining the knight with check.", { a: "Rh5h7" }],
+      ["Kg8"],
+      ["Bxg7!!", "Second bishop sacrifice — the e5-bishop removes the g-pawn shelter.", { a: "Re5g7" }],
+      ["Kxg7", "Accepting the second sacrifice."],
+      ["Qg4+", "Checking and covering the g-file.", { a: "Rg4g7" }],
+      ["Kh7"],
+      ["Rf3!", "The quiet rook lift: Rh3# is threatened.", { a: "Rf3h3", h: "Rh3" }],
+      ["e5", "Clearing the sixth rank so the queen can block on h6."],
+      ["Rh3+"],
+      ["Qh6", "Bauer blocks with the queen (…Bh4 only delays: Rxh4+ and the queen must still come to h6)."],
+      ["Rxh6+"],
+      ["Kxh6"],
+      ["Qd7!", "The fork: both black bishops are attacked.", { a: "Rd7b7 Rd7e7", h: "Rb7 Re7" }],
+      ["Bf6"],
+      ["Qxb7", "White has won material and keeps the better position.", { h: "Gb7" }],
+    ],
+    drills: [
+      {
+        title: "Strip the king",
+        prompt: "White to move: sacrifice both bishops and set up the rook lift.",
+        initialFen: fenAfter(LASKER_BAUER),
+        hintArrows: "Gd3h7",
+        solutionLine: [
+          step("Bxh7+", "Kxh7", "The first bishop goes."),
+          step("Qxh5+", "Kg8", "Regain the knight with check."),
+          step("Bxg7", "Kxg7", "The second bishop goes."),
+          step("Qg4+", "Kh7", "Check on the g-file."),
+          step("Rf3", undefined, "A quiet but deadly rook lift.", "Rh3# is threatened."),
+        ],
+      },
+      {
+        title: "Cash in",
+        prompt: "Black defended with ...e5. White to move: finish the combination and win material.",
+        initialFen: fenAfter(`${LASKER_BAUER} Bxh7+ Kxh7 Qxh5+ Kg8 Bxg7 Kxg7 Qg4+ Kh7 Rf3 e5`),
+        hintArrows: "Gf3h3",
+        solutionLine: [
+          step("Rh3+", "Qh6", "Check on the h-file."),
+          step("Rxh6+", "Kxh6", "Trade rook for queen."),
+          step("Qd7", undefined, "Look for a double attack.", "Both bishops are attacked — White wins one of them."),
+        ],
+      },
+    ],
+    relatedIds: ["greek-gift", "battery", "quiet-move"],
+    tags: ["double-bishop-sacrifice", "sacrifice", "bxh7", "king-attack", "classic-game"],
+  }),
+
+  defineLesson({
+    id: "typical-sacrifices",
+    category: "tactics",
+    subCategory: "coordination",
+    title: "Typical Sacrifices: f7/f2 & Sicilian e6/d5",
+    difficulty: "intermediate",
+    perspective: "w",
+    summary:
+      "f7 (f2) is defended only by the king; in Sicilian structures, e6 and d5 are the critical points. Learn the recurring sacrifices on these squares and the conditions that make them work.",
+    keyIdeas: [
+      "f7/f2: Bxf7+ deflects the king from a square it is defending (here d8), or drags it into checks.",
+      "Pins make sacrifices work: a pinned f7-pawn cannot recapture on e6, so Nxe6 simply wins material.",
+      "Sicilian Nd5: if ...exd5, exd5 opens the e-file against a king that has not castled.",
+      "Before sacrificing, check the king's position: uncastled kings and open central files are the classic triggers.",
+    ],
+    commonMistakes: [
+      "Sacrificing on f7 when the king can simply escape and nothing is gained.",
+      "Defending against the sac but forgetting the pin or open file that powers it.",
+    ],
+    line: [
+      ["e4"], ["c5"], ["d4"], ["cxd4"],
+      ["c3", "The Smith-Morra Gambit."],
+      ["dxc3"], ["Nxc3"], ["Nc6"], ["Nf3"], ["d6"], ["Bc4"], ["Nf6"],
+      [
+        "e5!",
+        "Opening lines while Black's king is still on e8.",
+        { a: "Ge5f6 Ge5d6" },
+      ],
+      [
+        "Nxe5?",
+        { vars: [[["dxe5", "Better."], ["Qxd8+"], ["Nxd8"], ["Nb5", "Threatening Nc7+: Black must defend c7, while White keeps active pieces.", { a: "Rb5c7" }]]] },
+      ],
+      ["Nxe5"],
+      ["dxe5??", "Opening the d-file — the queen on d8 is defended only by the king.", { a: "Yd1d8", h: "Rd8" }],
+      ["Bxf7+!", "The f7-sacrifice deflects the king away from d8.", { a: "Rc4f7 Rd1d8" }],
+      ["Kxf7"],
+      ["Qxd8", "The queen falls: White has won it for a bishop.", { h: "Gd8" }],
+    ],
+    drills: [
+      {
+        title: "Deflect from d8",
+        prompt: "Black recaptured with 8...dxe5??. White to move and win the queen.",
+        initialFen: fenAfter("e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 d6 Bc4 Nf6 e5 Nxe5 Nxe5 dxe5"),
+        hintArrows: "Rc4f7",
+        solutionLine: [
+          step("Bxf7+", "Kxf7", "Which piece defends d8?"),
+          step("Qxd8", undefined, "Collect the queen.", "The king was deflected from d8."),
+        ],
+      },
+      {
+        title: "Double f7 sacrifice",
+        prompt: "Scotch Gambit: Black played 5...Nh6. White to move: sacrifice twice on f7 and regain the material with a fork.",
+        initialFen: fenAfter("e4 e5 Nf3 Nc6 d4 exd4 Bc4 Bc5 Ng5 Nh6"),
+        hintArrows: "Rg5f7",
+        solutionLine: [
+          step("Nxf7", "Nxf7", "Knight takes f7."),
+          step("Bxf7+", "Kxf7", "Bishop takes f7 with check."),
+          step("Qh5+", "g6", "A check that also attacks c5."),
+          step("Qxc5", undefined, "Collect the bishop.", "White regains the piece and Black's king has lost its castling rights."),
+        ],
+      },
+      {
+        title: "Sicilian e6: exploit the pin",
+        prompt: "The f7-pawn is pinned by the queen on h5. White to move: win material on e6.",
+        initialFen: "r3kbnr/1bqn1ppp/p2pp3/1p5Q/3NP3/1BN5/PPP2PPP/R3R1K1 w - - 0 1",
+        hintArrows: "Gd4e6 Rh5e8",
+        solutionLine: [
+          step("Nxe6", undefined, "Which black pawn defends e6 — and can it move?", "...fxe6 is illegal, so White wins a pawn and the knight hits c7, g7 and d8."),
+        ],
+      },
+      {
+        title: "Sicilian Nd5: open the e-file",
+        prompt: "Black's king is still on e8 and your rook is on e1. White to move: play the thematic Sicilian knight sacrifice.",
+        initialFen: "r1b1kb1r/2qn1ppp/p2ppn2/1p6/4P3/1BN5/PPP2PPP/R2QR1K1 w - - 0 1",
+        hintArrows: "Gc3d5 Ge1e8",
+        solutionLine: [
+          step(
+            "Nd5",
+            undefined,
+            "Attack the queen and offer the knight.",
+            "The thematic sacrifice: ...exd5 exd5+ opens the e-file with check against the uncastled king, and ...Nxd5 Bxd5 keeps pressure on e6 and the a8-rook. Such sacrifices are always judged by concrete calculation.",
+          ),
+        ],
+      },
+    ],
+    relatedIds: ["fried-liver", "legals-trap", "sicilian-for-white", "greek-gift"],
+    tags: ["sacrifice", "f7", "sicilian", "nd5", "e6", "smith-morra"],
   }),
 ];

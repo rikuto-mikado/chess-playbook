@@ -101,7 +101,10 @@ Every topic should include: **core concept**, **annotated move tree (main line +
 #### Opening Principles & Traps
 
 - **Core Principles**: Center control (`e4`, `d4`, `e5`, `d5`), rapid piece development (knights before bishops, avoid moving the same piece twice, avoid premature queen sorties), king safety & early castling, connecting rooks.
-- **Classic Traps**: Fool's Mate, Scholar's Mate defense, Légal's Trap, Fishing Pole Trap, Noah's Ark Trap, Fried Liver / Traxler Counterattack, Stafford Gambit traps.
+- **Classic Traps**:
+  - **Beginner & Foundational**: Fool's Mate, Scholar's Mate defense, Légal's Trap, Fried Liver / Traxler Counterattack.
+  - **Club & Online Favorites**: Fishing Pole Trap, Noah's Ark Trap, Stafford Gambit traps, **Englund Gambit Trap** (`1.d4 e5` — queen-fork trap and White's clean refutation), **Tennison Gambit (ICBM Gambit)** (`1.Nf3 d5 2.e4`), **Blackburne Shilling Gambit** (`1.e4 e5 2.Nf3 Nc6 3.Bc4 Nd4`).
+  - **Classic Positional & Tactical Traps**: **Elephant Trap** (QGD `Nxd5` blunder), **Lasker Trap** (Albin Countergambit knight underpromotion `7...fxg1=N+`), **Kieninger Trap** (Budapest Gambit smothered mate), **Siberian Trap** (Smith-Morra Gambit), **Halosar Trap** (Blackmar-Diemer Gambit).
 
 #### White Repertoire
 
@@ -109,34 +112,42 @@ Every topic should include: **core concept**, **annotated move tree (main line +
    - **Italian Game** (`1.e4 e5 2.Nf3 Nc6 3.Bc4`): Giuoco Piano / Giuoco Pianissimo, Evans Gambit (`4.b4`), Two Knights Defense (Knight Attack / Fried Liver, Polerio Defense).
    - **Ruy Lopez / Spanish Opening** (`1.e4 e5 2.Nf3 Nc6 3.Bb5`): Morphy Defense (`3...a6`), Closed Spanish, Open Spanish, Berlin Defense, Marshall Attack overview.
    - **Scotch Game** (`1.e4 e5 2.Nf3 Nc6 3.d4`): Classical (`3...exd4 4.Nxd4 Bc5`), Schmidt (`4...Nf6`), Scotch Gambit.
+   - **Four Knights Game** (`1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6`): Scotch Four Knights (`4.d4`) & Belgrade Gambit (`4.d4 exd4 5.Nd5`).
+   - **Ponziani Opening** (`1.e4 e5 2.Nf3 Nc6 3.c3`), **Bishop's Opening** (`1.e4 e5 2.Bc4`), and **Danish Gambit** (`1.e4 e5 2.d4 exd4 3.c3`).
    - **Vienna Game** (`1.e4 e5 2.Nc3`) & Vienna Gambit (`2...Nf6 3.f4`).
    - **King's Gambit** (`1.e4 e5 2.f4`): Accepted (`2...exf4`), Falkbeer Countergambit (`2...d5`).
-   - **Anti-Sicilians & Open Sicilian**: Open Sicilian ideas, Alapin (`2.c3`), Smith-Morra Gambit (`2.d4 cxd4 3.c3`), Closed Sicilian, Grand Prix Attack.
+   - **Anti-Sicilians & Open Sicilian**: Open Sicilian ideas, Alapin (`2.c3`), Smith-Morra Gambit (`2.d4 cxd4 3.c3`), Closed Sicilian, Grand Prix Attack, **Rossolimo (`3.Bb5`) & Moscow (`3.Bb5+`) Sicilian**.
 2. **1. d4 (Queen's Pawn Openings)**
    - **Queen's Gambit** (`1.d4 d5 2.c4`): Queen's Gambit Declined (`2...e6` — Exchange Variation, Orthodox), Queen's Gambit Accepted (`2...dxc4`), Slav setups.
    - **London System** (`1.d4` & `2.Bf4`): Standard pyramid setup, plans against `...c5` and King's Indian setups.
+   - **Jobava London** (`1.d4 d5 2.Nc3 Nf6 3.Bf4`): Aggressive `Nb5`/`e3`/`g4` attacking system.
    - **Catalan Opening** (`1.d4 Nf6 2.c4 e6 3.g3`): Fianchetto pressure on the `h1-a8` diagonal.
    - **Trompowsky Attack** (`1.d4 Nf6 2.Bg5`).
-3. **Flank Openings (`1.c4` / `1.Nf3`)**
+   - **Colle System & Colle-Zukertort** (`1.d4 d5 2.Nf3 Nf6 3.e3` with `Bd3`, `c3`/`b3`), **Torre Attack** (`1.d4 Nf6 2.Nf3 e6 3.Bg5`), and **Blackmar-Diemer Gambit** (`1.d4 d5 2.e4 dxe4 3.Nc3`).
+3. **Flank & Universal Openings (`1.c4` / `1.Nf3` / `1.f4` / `1.b3`)**
    - **English Opening** (`1.c4`): Reversed Sicilian (`1...e5`), Symmetrical (`1...c5`).
    - **Réti Opening** (`1.Nf3 d5 2.c4`).
+   - **King's Indian Attack (KIA)** (`1.Nf3`, `g3`, `Bg2`, `d3`, `Nbd2`, `e4`): Universal setup against French, Sicilian, and Caro-Kann structures.
+   - **Bird's Opening** (`1.f4`) & **Nimzo-Larsen Attack** (`1.b3`).
 
 #### Black Repertoire
 
 1. **Against 1. e4**
-   - **1...e5**: Petrov's Defense (`2.Nf3 Nf6`), solid `1...e5` defense principles.
-   - **Sicilian Defense** (`1.e4 c5`): Najdorf (`5...a6`), Dragon (`5...g6`), Classical / Scheveningen, Sveshnikov, Kan / Taimanov.
+   - **1...e5**: Petrov's Defense (`2.Nf3 Nf6`), **Philidor Defense** (`2.Nf3 d6`, Hanham & Antoshin setups), solid `1...e5` defense principles.
+   - **Sicilian Defense** (`1.e4 c5`): Prefer dedicated standalone lessons for major systems rather than over-bundling: Najdorf (`5...a6`), Dragon (`5...g6`), **Accelerated Dragon & Maróczy Bind** (`2...Nc6 3.d4 cxd4 4.Nxd4 g6`), **Sveshnikov** (`5...e5`), **Kalashnikov** (`4...e5`), **Taimanov / Kan** (`2...e6`), Classical / Scheveningen.
    - **French Defense** (`1.e4 e6 2.d4 d5`): Advance (`3.e5`), Exchange (`3.exd5`), Winawer (`3.Nc3 Bb4`), Tarrasch (`3.Nd2`).
    - **Caro-Kann Defense** (`1.e4 c6 2.d4 d5`): Classical (`3.Nc3 dxe4 4.Nxe4 Bf5`), Advance (`3.e5 Bf5`), Fantasy / Exchange.
    - **Scandinavian Defense** (`1.e4 d5`): `2...Qxd5` and `2...Nf6`.
-   - **Pirc / Modern Defense** (`1...d6` / `1...g6`) & **Alekhine's Defense** (`1...Nf6`).
+   - **Pirc / Modern Defense** (`1...d6` / `1...g6`), **Alekhine's Defense** (`1...Nf6`), and **Owen's Defense** (`1...b6`).
 2. **Against 1. d4**
    - **King's Indian Defense** (`1.d4 Nf6 2.c4 g6`): Mar del Plata, Sämisch counterplay, kingside pawn storm (`...f5`).
    - **Nimzo-Indian Defense** (`1.d4 Nf6 2.c4 e6 3.Nc3 Bb4`).
-   - **Queen's Indian Defense** (`3.Nf3 b6`).
+   - **Queen's Indian Defense** (`3.Nf3 b6`) & **Bogo-Indian Defense** (`3.Nf3 Bb4+`).
    - **Grünfeld Defense** (`1.d4 Nf6 2.c4 g6 3.Nc3 d5`).
-   - **Slav & Semi-Slav Defense** (`1.d4 d5 2.c4 c6`).
+   - **Slav & Semi-Slav Defense** (`1.d4 d5 2.c4 c6`), **Ragozin Defense** (`1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Nf3 Bb4`), and **Tarrasch Defense** (`3...c5`).
    - **Benoni / Benko Gambit** & **Dutch Defense** (`1.d4 f5` — Leningrad, Stonewall).
+   - **Aggressive Gambits vs 1.d4**: **Budapest Gambit** (`1.d4 Nf6 2.c4 e5`) and **Albin Countergambit** (`1.d4 d5 2.c4 e5`).
+   - **Anti-London Counterplay**: How to beat the London System (`...c5`, `...Qb6`, `...Bd6` breaks and `...Nf6`/`...g6` setups).
 
 ---
 
@@ -160,14 +171,17 @@ Every topic should include: **core concept**, **annotated move tree (main line +
 - **Removal of the Guard**: Capturing or chasing away the key defender.
 - **Interference**: Interposing a piece to sever communication between two defending pieces.
 - **Clearance**: Vacating a square or line so a stronger piece can occupy or traverse it.
+- **Self-Blocking / Blocking**: Forcing an enemy piece onto a square that blocks its own king's escape or another defender's line.
 
 #### Category 3: Coordination & Dynamic Motifs
 
 - **Zwischenzug (In-Between Move)**: Inserting an unexpected forcing move (often a check) before recapturing.
+- **Quiet Move**: Playing a calm, non-checking, non-capturing move that creates an unstoppable mating or material threat.
 - **Battery**: Aligning Q+B (diagonal) or R+R / Q+R (file/rank) for concentrated firepower.
 - **Windmill**: Repeating discovered checks and regular checks to sweep material off the board.
+- **King Hunt**: Driving an exposed enemy king across the board with consecutive forcing checks and sacrifices to checkmate.
 - **Promotion Tactics**: Sacrifices enabling pawn promotion, and **underpromotion** (e.g., promoting to a knight for a fork or to avoid stalemate).
-- **Sacrifices**: Greek Gift Sacrifice (`Bxh7+` / `Bxh2+`), Exchange Sacrifice, Positional/Clearance Sacrifice.
+- **Sacrifices**: Greek Gift Sacrifice (`Bxh7+` / `Bxh2+`), **Double Bishop Sacrifice** (Lasker-style `Bxh7+` & `Bxg7`), **f7/f2 & Sicilian e6/d5 Sacrifices**, Exchange Sacrifice, Positional/Clearance Sacrifice.
 - **Trapping**: Cutting off all escape squares of an enemy bishop, knight, rook, or queen.
 
 #### Category 4: Defensive Tactics
@@ -181,6 +195,7 @@ Every topic should include: **core concept**, **annotated move tree (main line +
 
 #### Category 5: Checkmate Patterns
 
+- **Ladder Mate (Lawnmower Mate)** (Two Rooks or Queen + Rook alternating ranks/files)
 - **Back Rank Mate** (and creating _Luft_ to prevent it)
 - **Smothered Mate** (including _Philidor's Legacy_)
 - **Arabian Mate** (Rook + Knight in the corner)
@@ -195,12 +210,23 @@ Every topic should include: **core concept**, **annotated move tree (main line +
 - **Hook Mate** (Rook + Knight + Pawn)
 - **Morphy's Mate** & **Pillsbury's Mate** (Bishop + Rook corner attacks)
 - **Légal's Mate** (Queen sacrifice leading to minor-piece mate)
+- **Blind Swine Mate** (Two rooks coordinating on the 7th rank against a cornered king)
+- **Vukovic Mate** (Rook + Knight supported by the attacking King on the edge)
+- **Kill Box Mate** (Queen + Rook forming an inescapable 3×3 mating box)
+- **Balestra Mate** (Bishop delivering check while Queen cuts off escape squares)
+- **Suffocation Mate** (Knight + Bishop mating a king boxed in by its own pieces)
+- **Corner Mate** (Rook/Queen + Knight trapping the king in the corner)
+- **Anderssen's Mate** (Rook along the 8th rank supported by a pawn/bishop on the 7th)
+- **Blackburne's Mate** (Two bishops + knight mating a castled king)
+- **Max Lange's Mate** (Queen + Bishop diagonal-and-file mating net)
+- **Réti's Mate** (Bishop + Rook mating a king hemmed in by its own pieces on the diagonal)
 
 ---
 
 ### 4.3 Endgames
 
 1. **Basic Checkmates**
+   - `K + 2R vs K`: **Ladder (Lawnmower) Mate** — alternating checks rank by rank to drive the king to the edge.
    - `K + Q vs K`: Shrinking the box without causing stalemate.
    - `K + R vs K`: Cutting off the king by rank/file, opposition, and driving to the edge.
    - `K + 2B vs K`: Sweeping diagonals to force the king into a corner.
@@ -209,8 +235,12 @@ Every topic should include: **core concept**, **annotated move tree (main line +
    - **Rule of the Square**: Instant calculation of whether a king can catch a passed pawn.
    - **Opposition**: Direct, distant, and diagonal opposition.
    - **Key Squares**: Occupying critical squares ahead of the pawn (and rook-pawn draw exceptions).
+   - **Rook Pawn Stalemate Draw**: Why a defending king reaching the corner against an `a`- or `h`-pawn forces a draw.
    - **Outflanking**: Using opposition to bypass the defending king.
+   - **Outside Passed Pawn**: Using a distant passed pawn as a decoy to win the opponent's pawns on the opposite wing.
+   - **Protected Passed Pawn**: Creating a permanent king-tie that allows the attacking king to roam freely.
    - **Zugzwang & Triangulation**: Losing a tempo to hand the move to the opponent.
+   - **Corresponding Squares & Trebuchet**: Mutual zugzwang positions where the side to move loses immediately.
    - **Pawn Breakthrough**: 3-vs-3 pawn sacrifices to create an unstoppable passer.
 3. **Rook Endgames** _(highest practical priority)_
    - **Lucena Position**: Winning `K+R+P vs K+R` by **Building a Bridge**.
@@ -218,12 +248,21 @@ Every topic should include: **core concept**, **annotated move tree (main line +
    - **Tarrasch's Rule**: Rooks belong _behind_ passed pawns (both yours and your opponent's).
    - **Vancura Position**: Lateral checks against a rook pawn.
    - **Short-side / Long-side Defense**: King on the short side, rook checking from the long side.
+   - **Cutting Off the King**: Using the rook along a file or rank to keep the defending king away from the pawn.
+   - **Pigs on the 7th**: Dominating the 7th rank with one or two rooks to harvest pawns and trap the enemy king.
+   - **Rook vs. Passed Pawn**: Stopping advanced pawns and coordinating king + rook to win or draw.
+   - **Passive vs. Active Rook**: Why sacrificing a pawn for rook activity outperforms passive defense.
 4. **Minor Piece Endgames**
    - **Same-Colored vs. Opposite-Colored Bishops**: Why opposite-colored bishops often draw even two pawns down.
+   - **Wrong-Colored Rook Pawn**: Why `K + B + a/h-pawn vs K` is a theoretical draw when the bishop does not control the promotion square.
    - **Good vs. Bad Bishop**: Pawn color placement and mobility.
    - **Bishop vs. Knight**: Open two-wing positions (B) vs. closed/single-wing positions (N).
+   - **Knight vs. Rook Pawn**: The knight's structural difficulty stopping an edge pawn and defending corner squares.
+   - **Rook vs. Minor Piece**: Practical fortress and corner techniques in `K+R vs K+B` and `K+R vs K+N`.
 5. **Queen Endgames**
    - **K + Q vs K + 7th-Rank Pawn**: Winning technique against center/knight pawns vs. stalemate draws against **bishop pawns** and **rook pawns**.
+   - **Perpetual Check & Cross-Checks in Q+P vs Q**: Escaping checks, centralizing the queen, and forcing queen trades to promote.
+   - **Queen vs. Rook (`K+Q vs K+R`)**: Separating the rook from the king and winning via Philidor's position / zugzwang.
 
 ---
 

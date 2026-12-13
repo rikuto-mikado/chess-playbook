@@ -361,4 +361,62 @@ export const breakingDefenseTactics: PlaybookLesson[] = [
     relatedIds: ["interference", "discovered-attack"],
     tags: ["clearance", "line-opening"],
   }),
+  defineLesson({
+    id: "self-blocking",
+    category: "tactics",
+    subCategory: "breaking-defense",
+    title: "Self-Blocking",
+    difficulty: "intermediate",
+    perspective: "w",
+    summary:
+      "Force an enemy piece onto a square its own king needs. The defender's pieces become the walls of the mating net — the idea behind smothered mates and many sacrifices on the back rank.",
+    initialFen: "5r1k/6pp/7N/8/2Q5/8/1q3PPP/6K1 w - - 0 1",
+    initialComment:
+      "Nf7 would be mate if g8 were blocked. Black will not block it voluntarily — so force the f8-rook to do it.",
+    a: "Gc4g8 Gh6f7",
+    h: "Yg8 Rh8",
+    keyIdeas: [
+      "Count the king's flight squares, then ask: which enemy piece could be forced onto one of them?",
+      "A check that can only be answered by a capture is the cleanest way to drag a piece onto the wrong square.",
+      "The sacrificed piece must be protected against capture by the king (here the h6-knight covers g8), so only the self-blocking capture remains.",
+      "Self-blocking often combines with a knight: knights jump over the wall the defender has just built.",
+    ],
+    commonMistakes: [
+      "Starting with Nf7+ — it still wins via Philidor's Legacy, but Qg8+ mates two moves faster.",
+      "Forgetting to check that the king cannot recapture the sacrificed piece.",
+    ],
+    line: [
+      [
+        "Qg8+!!",
+        "The queen sacrifice. The king cannot take because the h6-knight guards g8.",
+        { a: "Rc4g8 Gh6g8", h: "Yg8", vars: [[["Nf7+", "Also wins, but takes longer:"], ["Kg8"], ["Nh6+", "Double check (knight and c4-queen)."], ["Kh8"], ["Qg8+", "The same self-block…"], ["Rxg8"], ["Nf7#", "…and mate: Philidor's Legacy, two moves slower."]]] },
+      ],
+      ["Rxg8", "Forced — and now the rook blocks its own king's only flight square.", { h: "Rg8:self-block" }],
+      ["Nf7#", "Smothered mate: g8, g7 and h7 are all occupied by Black's own pieces.", { h: "Rh8 Yg8 Yg7 Yh7", a: "Rf7h8" }],
+    ],
+    drills: [
+      {
+        title: "Force the block",
+        prompt: "White to move and mate in two.",
+        initialFen: "5r1k/6pp/7N/8/2Q5/8/1q3PPP/6K1 w - - 0 1",
+        hintArrows: "Gc4g8",
+        solutionLine: [
+          step("Qg8+", "Rxg8", "Sacrifice on the square you want blocked."),
+          step("Nf7#", undefined, "Now the knight.", "The rook on g8 cages its own king."),
+        ],
+      },
+      {
+        title: "Queenside self-block",
+        prompt: "White to move and mate in two. The same idea in the other corner.",
+        initialFen: "k1r5/pp6/8/3NQ3/7q/7P/5PPB/6K1 w - - 0 1",
+        hintArrows: "Ge5b8 Yh2b8",
+        solutionLine: [
+          step("Qb8+", "Rxb8", "The h2-bishop guards b8, so only the rook can take."),
+          step("Nc7#", undefined, "The knight finishes.", "The rook on b8 blocks the king's last flight square."),
+        ],
+      },
+    ],
+    relatedIds: ["smothered-mate", "decoy", "interference"],
+    tags: ["self-blocking", "blocking", "checkmate", "smothered", "queen-sacrifice"],
+  }),
 ];
